@@ -203,3 +203,26 @@ Every page prominently displays the required business notice:
 > *"Product prices and availability may change. Please visit our supermarket to purchase products. Online ordering is not available."*
 #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
  
+
+## Adding this project to GitHub
+
+If you want to version‑control the site or share it with collaborators, follow these steps:
+
+1. **Create a new, empty repository on GitHub** (do not initialize with a README).
+2. In the project root run:
+   ```powershell
+   git init
+   git add .
+   git commit -m "Initial commit – supermarket website"
+   git remote add origin <YOUR_GITHUB_REPO_URL>
+   git push -u origin main   # or master if that is your default branch
+   ```
+3. Verify the files appear on GitHub – you should see `src/`, `prisma/`, `public/`, the `README.md` you are reading now, and the custom `favicon.svg`.
+4. For future work, create feature branches (`git checkout -b feature/xyz`) and open Pull Requests.
+5. **Never commit the `.env` file**; keep secrets in GitHub’s *Settings → Secrets*.
+
+---
+
+For a complete guide on how the project is set up, see the **Project Overview** section above.
+#   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
+ 
