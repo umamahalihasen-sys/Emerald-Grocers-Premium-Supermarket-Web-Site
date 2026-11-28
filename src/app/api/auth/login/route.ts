@@ -1,0 +1,93 @@
+import { NextRequest, NextResponse } from 'next/server';
+import bcrypt from 'bcryptjs';
+import { prisma } from '@/lib/prisma';
+import { createSessionToken, checkRateLimit } from '@/lib/auth';
+
+export async function POST(req: NextRequest) {
+  try {
+    const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+    
+    // Rate limit: 5 login attempts per 15 minutes per IP
+    const rateLimit = checkRateLimit(`login:${ip}`, 5, 15 * 60 * 1000);
+    if (!rateLimit.success) {
+      return NextResponse.json(
+        { error: 'Too many login attempts. Please wait 15 minutes before trying again.' },
+        { status: 429 }
+      );
+    }
+
+    const body = await req.json();
+    const { email, password } = body;
+
+    if (!email || !password) {
+      return NextResponse.json(
+        { error: 'Email and password are required.' },
+        { status: 400 }
+      );
+    }
+
+    const admin = await prisma.admin.findUnique({
+      where: { email: email.toLowerCase().trim() },
+    });
+
+    if (!admin) {
+      return NextResponse.json(
+        { error: 'Invalid email address or password.' },
+        { status: 401 }
+      );
+    }
+
+    const isMatch = await bcrypt.compare(password, admin.passwordHash);
+    if (!isMatch) {
+      return NextResponse.json(
+        { error: 'Invalid email address or password.' },
+        { status: 401 }
+      );
+    }
+
+    // Create session JWT token
+    const token = await createSessionToken({
+      id: admin.id,
+      email: admin.email,
+      name: admin.name,
+    });
+
+    // Record activity log
+    await prisma.adminActivity.create({
+      data: {
+        adminId: admin.id,
+        action: 'LOGIN',
+        entityType: 'AUTH',
+        details: 'Admin logged in successfully',
+      },
+    }).catch(() => {});
+
+    // Set secure HTTP-only cookie
+    const response = NextResponse.json({
+      success: true,
+      admin: {
+        id: admin.id,
+        email: admin.email,
+        name: admin.name,
+      },
+    });
+
+    response.cookies.set({
+      name: 'admin_session',
+      value: token,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 7, // 7 days
+    });
+
+    return response;
+  } catch (error) {
+    console.error('Login error:', error);
+    return NextResponse.json(
+      { error: 'An unexpected authentication error occurred.' },
+      { status: 500 }
+    );
+  }
+}

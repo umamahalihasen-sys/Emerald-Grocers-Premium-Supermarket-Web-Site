@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String          @id @default(uuid())
+  name         String
+  email        String          @unique
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  activities   AdminActivity[]
+
+  @@map("admins")
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  imageUrl    String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id                 String   @id @default(uuid())
+  name               String
+  slug               String   @unique
+  description        String?
+  price              Float
+  previousPrice      Float?
+  imageUrl           String?
+  categoryId         String
+  category           Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  availabilityStatus String   @default("Available") // "Available" | "Currently Unavailable"
+  isFeatured         Boolean  @default(false)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  offers             Offer[]
+
+  @@map("products")
+}
+
+model Offer {
+  id              String   @id @default(uuid())
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  originalPrice   Float
+  discountedPrice Float
+  startDate       DateTime
+  endDate         DateTime
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("offers")
+}
+
+model GalleryImage {
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  imageUrl     String
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("gallery_images")
+}
+
+model SiteSettings {
+  id              String   @id @default("default")
+  supermarketName String   @default("Emerald Grocers")
+  tagline         String   @default("Premium Quality Everyday")
+  logoUrl         String?
+  phone           String   @default("+94 11 234 5678")
+  whatsapp        String   @default("+94 77 123 4567")
+  email           String   @default("info@emeraldgrocers.lk")
+  address         String   @default("142 Galle Road, Colombo 03, Sri Lanka")
+  openingHours    String   @default("Mon - Sun: 7:30 AM - 10:00 PM")
+  mapUrl          String   @default("https://maps.google.com/?q=Colombo+03+Sri+Lanka")
+  facebookUrl     String?  @default("https://facebook.com")
+  instagramUrl    String?  @default("https://instagram.com")
+  heroTitle       String   @default("Fresh, Premium & Handpicked for Your Family")
+  heroDescription String   @default("Discover the finest fresh produce, daily bakery, pantry staples, and gourmet selections at Colombo's premier neighbourhood supermarket.")
+  heroImageUrl    String?  @default("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1600")
+  aboutContent    String   @default("Emerald Grocers was established with a singular vision: to bring freshness, superior quality, and unparalleled convenience to modern families. We partner with local farmers and trusted global suppliers to ensure our aisles are filled with only the freshest produce, certified dairy, and everyday essentials. Our friendly in-store staff are committed to making every shopping trip pleasant and memorable.")
+  noticeText      String   @default("Product prices and availability may change. Please visit our supermarket to purchase products. Online ordering is not available.")
+  updatedAt       DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+model AdminActivity {
+  id         String   @id @default(uuid())
+  adminId    String?
+  admin      Admin?   @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  details    String?
+  createdAt  DateTime @default(now())
+
+  @@map("admin_activities")
+}
+
+model Customer {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("customers")
+}

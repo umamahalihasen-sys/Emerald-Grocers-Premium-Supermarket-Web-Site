@@ -1,0 +1,107 @@
+# Emerald Grocers — Deployment Guide (Vercel)
+
+This project is configured to run **SQLite locally** and **PostgreSQL on Vercel** automatically.
+
+---
+
+## What was fixed / configured
+
+| Item | File | Purpose |
+|------|------|---------|
+| Vercel framework detection | `vercel.json` | Forces `framework: nextjs` + custom build |
+| Node.js runtime for uploads | `src/app/api/upload/route.ts` | `export const runtime = 'nodejs'` |
+| Auto DB switch | `scripts/prepare-prisma.js` | Picks SQLite or PostgreSQL schema from `DATABASE_URL` |
+| Safe seeding | `scripts/seed-if-empty.js` | Seeds only when the DB is empty |
+| Vercel build pipeline | `package.json` → `vercel-build` | generate → db push → seed-if-empty → next build |
+| Node version | `package.json` → `engines.node` | Pins Node 20 (Next 14 is not fully compatible with Node 24) |
+| Price types | `prisma/schema.postgresql.prisma` | `Float` instead of `Decimal` so data serializes to client components |
+| Prisma seed config | `package.json` → `prisma.seed` | Allows `prisma db seed` |
+
+---
+
+## Local development (SQLite)
+
+```powershell
+cd "C:\Users\umama\Desktop\Website development\Starter Package 45\Super Market\supermarket-website"
+
+# Database (works without npx — direct binary)
+.\node_modules\.bin\prisma db push
+node prisma/seed.js
+
+# Run
+npm run dev
+```
+
+Open http://localhost:3000 — Admin: http://localhost:3000/admin/login
+Login: `admin@emeraldgrocers.lk` / `Admin@123456`
+
+---
+
+## Deploy to Vercel
+
+### 1. Create a free PostgreSQL database
+Use **Neon** (neon.tech) or **Vercel Postgres** (Dashboard → Storage → Create → Postgres).
+Copy the connection string, e.g.:
+```
+postgresql://user:password@host/dbname?sslmode=require
+```
+
+### 2. Push the repo to GitHub
+```powershell
+git init
+git add .
+git commit -m "Deploy supermarket website"
+git remote add origin https://github.com/<you>/<repo>.git
+git branch -M main
+git push -u origin main
+```
+
+### 3. Import to Vercel
+- vercel.com → **Add New → Project** → import the repo
+- Framework Preset: **Next.js** (should be auto-detected)
+- Node.js Version: **20.x**
+
+### 4. Add Environment Variables (Project → Settings → Environment Variables)
+
+| Name | Value |
+|------|-------|
+| `DATABASE_URL` | your PostgreSQL connection string |
+| `SESSION_SECRET` | a long random string |
+| `NEXT_PUBLIC_SITE_URL` | `https://your-project.vercel.app` |
+
+Optional (image uploads to Cloudinary):
+`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+
+> If Cloudinary is not set, uploads fall back to `/public/uploads` (works locally; on Vercel this is read-only, so use Cloudinary for production uploads).
+
+### 5. Deploy
+Vercel runs `npm run vercel-build`, which:
+1. selects the PostgreSQL schema (because `DATABASE_URL` is postgres)
+2. generates Prisma Client
+3. pushes the schema to your database
+4. seeds the DB **only if empty**
+5. builds Next.js
+
+### 6. Verify
+- Public site loads with products/categories
+- `/admin/login` → `admin@emeraldgrocers.lk` / `Admin@123456`
+- Add/edit a product, upload an image, send a contact message
+
+---
+
+## Why PostgreSQL is required on Vercel
+
+Vercel's serverless filesystem is **ephemeral and read-only at runtime**. A SQLite file
+(`dev.db`) cannot store admin changes (products, messages, settings) in production.
+PostgreSQL is a real hosted database, so all writes persist.
+
+The public pages degrade gracefully even without a database, but the admin panel and
+contact form require a working database.
+
+---
+
+## Security checklist before going live
+- [ ] Change the default admin password (or create a new admin and delete the default)
+- [ ] Set a strong `SESSION_SECRET`
+- [ ] Use Cloudinary (or another object store) for uploads
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to your real domain
