@@ -226,4 +226,5 @@ If you want to version‑control the site or share it with collaborators, follow
 For a complete guide on how the project is set up, see the **Project Overview** section above.
 #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
  #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
+ #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
  
