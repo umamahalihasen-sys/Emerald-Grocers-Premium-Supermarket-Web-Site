@@ -39,12 +39,21 @@ Login: `admin@emeraldgrocers.lk` / `Admin@123456`
 
 ## Deploy to Vercel
 
-### 1. Create a free PostgreSQL database
-Use **Neon** (neon.tech) or **Vercel Postgres** (Dashboard → Storage → Create → Postgres).
-Copy the connection string, e.g.:
-```
-postgresql://user:password@host/dbname?sslmode=require
-```
+### 1. Create a free PostgreSQL database (REQUIRED)
+`DATABASE_URL` must point to a **real** database. A placeholder like
+`postgresql://user:pass@host/db` will fail with `P1001: Can't reach database server at host`.
+
+**Option A — Neon (fastest):**
+1. Go to https://neon.tech → sign up (free)
+2. Create a project (choose a region close to you)
+3. On the dashboard, copy the **Connection string** (it looks like
+   `postgresql://USER:PASSWORD@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require`)
+4. That is your `DATABASE_URL`
+
+**Option B — Vercel Postgres:**
+1. Vercel Dashboard → **Storage** → **Create** → **Postgres**
+2. Copy the `POSTGRES_URL` / connection string
+3. Use it as `DATABASE_URL` (keep `?sslmode=require`)
 
 ### 2. Push the repo to GitHub
 ```powershell
