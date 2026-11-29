@@ -40,11 +40,11 @@ export default function ProductDetailsModal({
 
   return (
     <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-cream-300 text-darkText"
+        className="relative w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-cream-300 text-darkText my-0 sm:my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -58,7 +58,7 @@ export default function ProductDetailsModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2">
           {/* Image Column */}
-          <div className="relative h-64 sm:h-full min-h-[300px] bg-cream-50 flex items-center justify-center overflow-hidden border-b sm:border-b-0 sm:border-r border-cream-200">
+          <div className="relative h-48 sm:h-full sm:min-h-[300px] bg-cream-50 flex items-center justify-center overflow-hidden border-b sm:border-b-0 sm:border-r border-cream-200">
             {product.imageUrl ? (
               <img
                 src={product.imageUrl}

@@ -11,9 +11,9 @@ This project is configured to run **SQLite locally** and **PostgreSQL on Vercel*
 | Vercel framework detection | `vercel.json` | Forces `framework: nextjs` + custom build |
 | Node.js runtime for uploads | `src/app/api/upload/route.ts` | `export const runtime = 'nodejs'` |
 | Auto DB switch | `scripts/prepare-prisma.js` | Picks SQLite or PostgreSQL schema from `DATABASE_URL` |
-| Safe seeding | `scripts/seed-if-empty.js` | Seeds only when the DB is empty |
+| Safe seeding | `scripts/seed-if-empty.js` | Seeds the demo catalogue only when the DB is empty |
 | Vercel build pipeline | `package.json` → `vercel-build` | generate → db push → seed-if-empty → next build |
-| Node version | `package.json` → `engines.node` | Pins Node 20 (Next 14 is not fully compatible with Node 24) |
+| Node version | `package.json` → `engines.node` | Pins Node 24 (Vercel no longer supports Node 20) |
 | Price types | `prisma/schema.postgresql.prisma` | `Float` instead of `Decimal` so data serializes to client components |
 | Prisma seed config | `package.json` → `prisma.seed` | Allows `prisma db seed` |
 
@@ -24,9 +24,8 @@ This project is configured to run **SQLite locally** and **PostgreSQL on Vercel*
 ```powershell
 cd "C:\Users\umama\Desktop\Website development\Starter Package 45\Super Market\supermarket-website"
 
-# Database (works without npx — direct binary)
-.\node_modules\.bin\prisma db push
-node prisma/seed.js
+# Database: create the SQLite DB and load the mock catalogue (36 products)
+npm run db:mock
 
 # Run
 npm run dev
@@ -68,7 +67,7 @@ git push -u origin main
 ### 3. Import to Vercel
 - vercel.com → **Add New → Project** → import the repo
 - Framework Preset: **Next.js** (should be auto-detected)
-- Node.js Version: **20.x**
+- Node.js Version: **24.x**
 
 ### 4. Add Environment Variables (Project → Settings → Environment Variables)
 
@@ -98,14 +97,29 @@ Vercel runs `npm run vercel-build`, which:
 
 ---
 
+## Demo mode (no database)
+
+The build is designed to succeed even if `DATABASE_URL` is missing or wrong.
+The public site, catalogue search, offers, gallery, and admin pages then use the
+mock dataset in `data/mock-data.json` (via `src/lib/mock-data.ts`).
+
+- Admin login in demo mode: `admin@emeraldgrocers.lk` / `Admin@123456`
+- Admin pages are **read-only** in demo mode — saving requires a real database.
+- Contact messages are accepted but not stored.
+
+Once `DATABASE_URL` points to a real PostgreSQL database, the mock fallback is
+never used and all changes persist normally.
+
+---
+
 ## Why PostgreSQL is required on Vercel
 
 Vercel's serverless filesystem is **ephemeral and read-only at runtime**. A SQLite file
 (`dev.db`) cannot store admin changes (products, messages, settings) in production.
 PostgreSQL is a real hosted database, so all writes persist.
 
-The public pages degrade gracefully even without a database, but the admin panel and
-contact form require a working database.
+Without a database the site still renders a complete demo catalogue (mock data),
+but admin changes and contact messages are not saved.
 
 ---
 

@@ -11,15 +11,21 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
+import { safeQuery } from '@/lib/db-safe';
+import { mockSettings } from '@/lib/mock-data';
 import ContactForm from '@/components/public/ContactForm';
 import PurchaseNoticeBanner from '@/components/public/PurchaseNoticeBanner';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ContactPage() {
-  const settings = await prisma.siteSettings.findUnique({
-    where: { id: 'default' },
-  }).catch(() => null);
+  const settings = await safeQuery(
+    'contact:settings',
+    prisma.siteSettings.findUnique({
+      where: { id: 'default' },
+    }),
+    mockSettings
+  );
 
   const supermarketName = settings?.supermarketName || 'Emerald Grocers';
   const address = settings?.address || '142 Galle Road, Colombo 03, Sri Lanka';

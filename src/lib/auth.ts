@@ -1,6 +1,7 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { prisma } from './prisma';
+import { isDatabaseUnavailable } from './db-safe';
 
 const SECRET_KEY = new TextEncoder().encode(
   process.env.SESSION_SECRET || 'supermarket-emerald-grocers-secure-jwt-key-2026'
@@ -53,12 +54,20 @@ export async function getCurrentAdmin(): Promise<AdminPayload | null> {
   if (!payload) return null;
 
   // Verify admin still exists in database
-  const admin = await prisma.admin.findUnique({
-    where: { id: payload.id },
-    select: { id: true, email: true, name: true },
-  });
+  try {
+    const admin = await prisma.admin.findUnique({
+      where: { id: payload.id },
+      select: { id: true, email: true, name: true },
+    });
 
-  return admin;
+    return admin;
+  } catch (error) {
+    // Demo mode: the database is not configured, so trust the signed token.
+    if (isDatabaseUnavailable(error)) {
+      return payload;
+    }
+    throw error;
+  }
 }
 
 /**

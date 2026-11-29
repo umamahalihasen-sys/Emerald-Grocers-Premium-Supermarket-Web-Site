@@ -1,5 +1,11 @@
 import React, { Suspense } from 'react';
 import { prisma } from '@/lib/prisma';
+import { safeQuery } from '@/lib/db-safe';
+import {
+  mockCategories,
+  mockProducts,
+  mockSettings,
+} from '@/lib/mock-data';
 import ProductCatalogueClient from '@/components/public/ProductCatalogueClient';
 import { Sparkles, ShoppingBag } from 'lucide-react';
 
@@ -7,18 +13,36 @@ export const dynamic = 'force-dynamic';
 
 export default async function ProductsPage() {
   const [initialProducts, categories, totalCount, settings] = await Promise.all([
-    prisma.product.findMany({
-      where: { isActive: true },
-      include: { category: true },
-      take: 12,
-      orderBy: { createdAt: 'desc' },
-    }).catch(() => []),
-    prisma.category.findMany({
-      where: { isActive: true },
-      orderBy: { name: 'asc' },
-    }).catch(() => []),
-    prisma.product.count({ where: { isActive: true } }).catch(() => 0),
-    prisma.siteSettings.findUnique({ where: { id: 'default' } }).catch(() => null),
+    safeQuery(
+      'products:list',
+      prisma.product.findMany({
+        where: { isActive: true },
+        include: { category: true },
+        take: 12,
+        orderBy: { createdAt: 'desc' },
+      }),
+      mockProducts.slice(0, 12),
+      { useFallbackWhenEmpty: true }
+    ),
+    safeQuery(
+      'products:categories',
+      prisma.category.findMany({
+        where: { isActive: true },
+        orderBy: { name: 'asc' },
+      }),
+      mockCategories,
+      { useFallbackWhenEmpty: true }
+    ),
+    safeQuery(
+      'products:count',
+      prisma.product.count({ where: { isActive: true } }),
+      mockProducts.length
+    ),
+    safeQuery(
+      'products:settings',
+      prisma.siteSettings.findUnique({ where: { id: 'default' } }),
+      mockSettings
+    ),
   ]);
 
   const rawWhatsapp = settings?.whatsapp || '+94 77 123 4567';

@@ -18,7 +18,7 @@ async function main() {
     console.log('[seed-if-empty] Empty database detected. Running seed...');
     const result = spawnSync(
       process.execPath,
-      [path.join(__dirname, '..', 'prisma', 'seed.js')],
+      [path.join(__dirname, 'seed-mock.js')],
       { stdio: 'inherit', env: process.env }
     );
     if (result.status !== 0) {

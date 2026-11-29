@@ -53,12 +53,12 @@ export default function Navbar({ settings }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 w-full shadow-md bg-forest text-white transition-all">
       {/* Top Notification / Store Info Bar */}
-      <div className="bg-forest-950/80 border-b border-forest-800/60 px-4 py-1.5 text-xs text-cream-200">
+      <div className="bg-forest-950/80 border-b border-forest-800/60 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs text-cream-200">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
             <span className="flex items-center gap-1.5 text-gold-300 font-medium">
               <Clock className="w-3.5 h-3.5 text-gold-400" />
-              {openingHours}
+              <span className="truncate max-w-[190px] sm:max-w-none">{openingHours}</span>
             </span>
             <span className="hidden sm:flex items-center gap-1.5 text-cream-300">
               <MapPin className="w-3.5 h-3.5 text-gold-400" />
@@ -66,16 +66,17 @@ export default function Navbar({ settings }: NavbarProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-cream-300">
+          <div className="flex items-center gap-2 sm:gap-4 text-cream-300">
             <a 
               href={`tel:${phone}`} 
               className="flex items-center gap-1.5 hover:text-gold-300 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-gold-400" />
-              <span className="hidden md:inline">Call Store:</span> {phone}
+              <span className="hidden md:inline">Call Store:</span>
+              <span className="hidden sm:inline">{phone}</span>
             </a>
-            <span className="text-forest-700">|</span>
-            <span className="text-gold-300 flex items-center gap-1 font-medium">
+            <span className="hidden sm:block text-forest-700">|</span>
+            <span className="hidden sm:flex text-gold-300 items-center gap-1 font-medium">
               <Sparkles className="w-3 h-3 text-gold-400" />
               In-Store Purchases Only
             </span>
@@ -85,19 +86,19 @@ export default function Navbar({ settings }: NavbarProps) {
 
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Brand Identity / Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-forest-950 shadow-lg group-hover:scale-105 transition-transform duration-200">
-              <Store className="w-7 h-7 stroke-[2.2]" />
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-forest-950 shadow-lg group-hover:scale-105 transition-transform duration-200">
+              <Store className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-xl sm:text-2xl font-serif font-bold tracking-tight text-white group-hover:text-gold-300 transition-colors">
+                <span className="block max-w-[150px] sm:max-w-none truncate text-lg sm:text-2xl font-serif font-bold tracking-tight text-white group-hover:text-gold-300 transition-colors">
                   {supermarketName}
                 </span>
               </div>
-              <p className="text-[11px] uppercase tracking-wider text-gold-300/90 font-medium">
+              <p className="hidden xs:block text-[10px] sm:text-[11px] uppercase tracking-wider text-gold-300/90 font-medium truncate max-w-[150px] sm:max-w-none">
                 {tagline}
               </p>
             </div>
@@ -154,14 +155,14 @@ export default function Navbar({ settings }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="p-2 rounded-lg bg-[#25D366] text-white sm:hidden"
+              className="p-2.5 min-w-11 min-h-11 flex items-center justify-center rounded-lg bg-[#25D366] text-white sm:hidden"
             >
               <MessageCircle className="w-5 h-5 fill-white" />
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
-              className="p-2.5 rounded-lg bg-forest-800 text-cream-200 hover:text-white hover:bg-forest-700 focus:outline-none"
+              className="p-2.5 min-w-11 min-h-11 rounded-lg bg-forest-800 text-cream-200 hover:text-white hover:bg-forest-700 focus:outline-none"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -172,7 +173,7 @@ export default function Navbar({ settings }: NavbarProps) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-forest-950 border-t border-forest-800 px-4 pt-3 pb-6 space-y-3 animate-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-forest-950 border-t border-forest-800 px-4 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] space-y-3 animate-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const active = isActive(link.href);

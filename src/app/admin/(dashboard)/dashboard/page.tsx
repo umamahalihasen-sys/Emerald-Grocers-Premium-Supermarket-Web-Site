@@ -1,25 +1,30 @@
-import React from 'react';
 import Link from 'next/link';
-import { 
-  ShoppingBag, 
-  Layers, 
-  Tag, 
-  Sparkles, 
-  AlertCircle, 
-  MessageSquare, 
-  Plus, 
-  Settings, 
+
+import {
+  ShoppingBag,
+  Layers,
+  Tag,
+  Sparkles,
+  AlertCircle,
+  MessageSquare,
+  Plus,
+  Settings,
   ExternalLink,
   Clock,
   CheckCircle2,
   ArrowRight,
   TrendingUp,
-  Activity
+  Activity,
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { formatPrice, formatDate } from '@/lib/utils';
-
-export const dynamic = 'force-dynamic';
+import { safeQuery } from '@/lib/db-safe';
+import {
+  mockCategoriesWithCounts,
+  mockOffers,
+  mockProducts,
+  mockMessages,
+} from '@/lib/mock-data';
 
 export default async function AdminDashboardOverviewPage() {
   const now = new Date();
@@ -34,27 +39,60 @@ export default async function AdminDashboardOverviewPage() {
     recentProducts,
     recentActivities,
   ] = await Promise.all([
-    prisma.product.count(),
-    prisma.category.count(),
-    prisma.offer.count({
-      where: {
-        isActive: true,
-        startDate: { lte: now },
-        endDate: { gte: now },
-      },
-    }),
-    prisma.product.count({ where: { isFeatured: true } }),
-    prisma.product.count({ where: { availabilityStatus: 'Currently Unavailable' } }),
-    prisma.contactMessage.count({ where: { isRead: false } }),
-    prisma.product.findMany({
-      take: 6,
-      orderBy: { createdAt: 'desc' },
-      include: { category: true },
-    }),
-    prisma.adminActivity.findMany({
-      take: 5,
-      orderBy: { createdAt: 'desc' },
-    }),
+    safeQuery(
+      'admin:product-count',
+      prisma.product.count(),
+      mockProducts.length
+    ),
+    safeQuery(
+      'admin:category-count',
+      prisma.category.count(),
+      mockCategoriesWithCounts.length
+    ),
+    safeQuery(
+      'admin:active-offer-count',
+      prisma.offer.count({
+        where: {
+          isActive: true,
+          startDate: { lte: now },
+          endDate: { gte: now },
+        },
+      }),
+      mockOffers.length
+    ),
+    safeQuery(
+      'admin:featured-count',
+      prisma.product.count({ where: { isFeatured: true } }),
+      mockProducts.filter((product) => product.isFeatured).length
+    ),
+    safeQuery(
+      'admin:unavailable-count',
+      prisma.product.count({ where: { availabilityStatus: 'Currently Unavailable' } }),
+      mockProducts.filter((product) => product.availabilityStatus !== 'Available').length
+    ),
+    safeQuery(
+      'admin:unread-count',
+      prisma.contactMessage.count({ where: { isRead: false } }),
+      mockMessages.filter((message) => !message.isRead).length
+    ),
+    safeQuery(
+      'admin:recent-products',
+      prisma.product.findMany({
+        take: 6,
+        orderBy: { createdAt: 'desc' },
+        include: { category: true },
+      }),
+      mockProducts.slice(0, 6),
+      { useFallbackWhenEmpty: true }
+    ),
+    safeQuery(
+      'admin:recent-activities',
+      prisma.adminActivity.findMany({
+        take: 5,
+        orderBy: { createdAt: 'desc' },
+      }),
+      []
+    ),
   ]);
 
   const statCards = [
@@ -223,7 +261,7 @@ export default async function AdminDashboardOverviewPage() {
                     <td className="py-3 px-3 text-darkText/70">
                       {p.category?.name || 'Uncategorized'}
                     </td>
-                    <td className="py-3 px-3 font-semibold text-forest">
+                    <td className="py-3 px-3 font-serif text-forest">
                       {formatPrice(p.price)}
                     </td>
                     <td className="py-3 px-3">

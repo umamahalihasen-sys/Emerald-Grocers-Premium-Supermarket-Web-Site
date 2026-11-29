@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getCurrentAdmin } from '@/lib/auth';
 import { slugify } from '@/lib/utils';
+import { isDatabaseUnavailable } from '@/lib/db-safe';
+import { queryMockProducts } from '@/lib/mock-data';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   try {
@@ -59,20 +63,49 @@ export async function GET(req: NextRequest) {
       orderBy = { createdAt: 'desc' };
     }
 
-    const [products, totalCount] = await Promise.all([
-      prisma.product.findMany({
-        where,
-        include: {
-          category: {
-            select: { id: true, name: true, slug: true },
+    let products: unknown[] = [];
+    let totalCount = 0;
+
+    try {
+      [products, totalCount] = await Promise.all([
+        prisma.product.findMany({
+          where,
+          include: {
+            category: {
+              select: { id: true, name: true, slug: true },
+            },
           },
-        },
-        orderBy,
-        skip,
-        take: limit,
-      }),
-      prisma.product.count({ where }),
-    ]);
+          orderBy,
+          skip,
+          take: limit,
+        }),
+        prisma.product.count({ where }),
+      ]);
+    } catch (dbError) {
+      // Database unavailable (e.g. no DATABASE_URL on Vercel) - serve mock data
+      console.warn(
+        '[demo-data] /api/products falling back to the mock catalogue.',
+        dbError instanceof Error ? dbError.message : dbError
+      );
+
+      const mockResult = queryMockProducts({
+        search,
+        categorySlug,
+        categoryId,
+        featured: featured === 'true',
+        available:
+          available === 'true' ? 'available' : available === 'false' ? 'unavailable' : 'all',
+        sort,
+        page,
+        limit,
+      });
+
+      return NextResponse.json({
+        products: mockResult.products,
+        pagination: mockResult.pagination,
+        demo: true,
+      });
+    }
 
     const totalPages = Math.ceil(totalCount / limit);
 
@@ -164,7 +197,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // If previousPrice > price, automatically sync or maintain an Offer record
+    // If previousPrice > price, automatically create Offer record
     if (numPreviousPrice && numPreviousPrice > numPrice) {
       const now = new Date();
       const nextMonth = new Date();

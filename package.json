@@ -17,7 +17,8 @@
     "prisma:seed": "node prisma/seed.js",
     "db:sqlite": "node scripts/switch-db.js sqlite && prisma generate && prisma db push",
     "db:postgres": "node scripts/switch-db.js postgres && prisma generate",
-    "db:seed": "node prisma/seed.js"
+    "db:seed": "node prisma/seed.js",
+    "db:mock": "node scripts/seed-mock.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

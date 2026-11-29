@@ -18,6 +18,13 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
+import { safeQuery } from '@/lib/db-safe';
+import {
+  mockCategoriesWithCounts,
+  mockFeaturedProducts,
+  mockOffers,
+  mockSettings,
+} from '@/lib/mock-data';
 import ProductCard from '@/components/public/ProductCard';
 import CategoryCard from '@/components/public/CategoryCard';
 import PurchaseNoticeBanner from '@/components/public/PurchaseNoticeBanner';
@@ -27,36 +34,55 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const [settings, categories, featuredProducts, activeOffers] = await Promise.all([
-    prisma.siteSettings.findUnique({ where: { id: 'default' } }).catch(() => null),
-    prisma.category.findMany({
-      where: { isActive: true },
-      include: {
-        _count: {
-          select: { products: { where: { isActive: true } } },
+    safeQuery(
+      'home:settings',
+      prisma.siteSettings.findUnique({ where: { id: 'default' } }),
+      mockSettings
+    ),
+    safeQuery(
+      'home:categories',
+      prisma.category.findMany({
+        where: { isActive: true },
+        include: {
+          _count: {
+            select: { products: { where: { isActive: true } } },
+          },
         },
-      },
-      orderBy: { name: 'asc' },
-    }).catch(() => []),
-    prisma.product.findMany({
-      where: { isActive: true, isFeatured: true },
-      include: { category: true },
-      take: 8,
-      orderBy: { updatedAt: 'desc' },
-    }).catch(() => []),
-    prisma.offer.findMany({
-      where: {
-        isActive: true,
-        startDate: { lte: new Date() },
-        endDate: { gte: new Date() },
-      },
-      include: {
-        product: {
-          include: { category: true },
+        orderBy: { name: 'asc' },
+      }),
+      mockCategoriesWithCounts,
+      { useFallbackWhenEmpty: true }
+    ),
+    safeQuery(
+      'home:featured-products',
+      prisma.product.findMany({
+        where: { isActive: true, isFeatured: true },
+        include: { category: true },
+        take: 8,
+        orderBy: { updatedAt: 'desc' },
+      }),
+      mockFeaturedProducts,
+      { useFallbackWhenEmpty: true }
+    ),
+    safeQuery(
+      'home:offers',
+      prisma.offer.findMany({
+        where: {
+          isActive: true,
+          startDate: { lte: new Date() },
+          endDate: { gte: new Date() },
         },
-      },
-      take: 4,
-      orderBy: { createdAt: 'desc' },
-    }).catch(() => []),
+        include: {
+          product: {
+            include: { category: true },
+          },
+        },
+        take: 4,
+        orderBy: { createdAt: 'desc' },
+      }),
+      mockOffers.slice(0, 4),
+      { useFallbackWhenEmpty: true }
+    ),
   ]);
 
   const supermarketName = settings?.supermarketName || 'Emerald Grocers';
@@ -76,7 +102,7 @@ export default async function HomePage() {
   return (
     <div className="space-y-16 sm:space-y-24 pb-16">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[580px] lg:min-h-[640px] flex items-center bg-forest-950 overflow-hidden text-white">
+      <section className="relative min-h-[620px] sm:min-h-[580px] lg:min-h-[640px] flex items-center bg-forest-950 overflow-hidden text-white">
         {/* Background Image with overlay */}
         <div className="absolute inset-0 z-0">
           <img
@@ -113,10 +139,10 @@ export default async function HomePage() {
             </div>
 
             {/* Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gold hover:bg-gold-600 text-forest-950 font-bold text-sm shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
+                className="inline-flex justify-center items-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-12 rounded-xl bg-gold hover:bg-gold-600 text-forest-950 font-bold text-sm shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Browse Product Catalogue</span>
@@ -124,7 +150,7 @@ export default async function HomePage() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-forest-800/80 hover:bg-forest-700 text-cream-100 font-semibold text-sm border border-forest-600/60 transition-all backdrop-blur-sm"
+                className="inline-flex justify-center items-center gap-2.5 px-5 sm:px-6 py-3.5 min-h-12 rounded-xl bg-forest-800/80 hover:bg-forest-700 text-cream-100 font-semibold text-sm border border-forest-600/60 transition-all backdrop-blur-sm"
               >
                 <MapPin className="w-4 h-4 text-gold-400" />
                 <span>Visit Our Supermarket</span>
@@ -132,7 +158,7 @@ export default async function HomePage() {
             </div>
 
             {/* Key badges */}
-            <div className="pt-6 border-t border-forest-800/80 grid grid-cols-3 gap-4 text-xs text-cream-300">
+            <div className="pt-6 border-t border-forest-800/80 grid grid-cols-1 min-[390px]:grid-cols-3 gap-3 sm:gap-4 text-xs text-cream-300">
               <div className="flex items-center gap-2">
                 <Leaf className="w-4 h-4 text-gold-400" />
                 <span>100% Fresh Produce</span>

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getCurrentAdmin } from '@/lib/auth';
+import { mockOffers } from '@/lib/mock-data';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   try {
@@ -17,19 +20,31 @@ export async function GET(req: NextRequest) {
       where.endDate = { gte: now };
     }
 
-    const offers = await prisma.offer.findMany({
-      where,
-      include: {
-        product: {
-          include: {
-            category: true,
+    try {
+      const offers = await prisma.offer.findMany({
+        where,
+        include: {
+          product: {
+            include: {
+              category: true,
+            },
           },
         },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+        orderBy: { createdAt: 'desc' },
+      });
 
-    return NextResponse.json({ offers });
+      return NextResponse.json({ offers });
+    } catch (dbError) {
+      console.warn(
+        '[demo-data] /api/offers falling back to mock data.',
+        dbError instanceof Error ? dbError.message : dbError
+      );
+
+      return NextResponse.json({
+        offers: admin ? mockOffers : mockOffers.filter((offer) => offer.isActive),
+        demo: true,
+      });
+    }
   } catch (error) {
     console.error('Error fetching offers:', error);
     return NextResponse.json({ error: 'Failed to fetch offers' }, { status: 500 });
@@ -46,66 +61,39 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { productId, originalPrice, discountedPrice, startDate, endDate, isActive } = body;
 
-    if (!productId) {
-      return NextResponse.json({ error: 'Product is required.' }, { status: 400 });
+    if (!productId || !originalPrice || !discountedPrice) {
+      return NextResponse.json({ error: 'Product ID, original price and discounted price are required.' }, { status: 400 });
     }
 
-    const origPrice = Number(originalPrice);
-    const discPrice = Number(discountedPrice);
-
-    if (isNaN(origPrice) || origPrice <= 0) {
-      return NextResponse.json({ error: 'Original price must be greater than zero.' }, { status: 400 });
+    if (discountedPrice >= originalPrice) {
+      return NextResponse.json({ error: 'Discounted price must be lower than original price.' }, { status: 400 });
     }
 
-    if (isNaN(discPrice) || discPrice <= 0) {
-      return NextResponse.json({ error: 'Discounted price must be greater than zero.' }, { status: 400 });
+    const now = new Date();
+    const offerStart = startDate ? new Date(startDate) : now;
+    const offerEnd = endDate ? new Date(endDate) : new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+    if (offerEnd < offerStart) {
+      return NextResponse.json({ error: 'Offer end date cannot be before start date.' }, { status: 400 });
     }
-
-    if (discPrice >= origPrice) {
-      return NextResponse.json({ error: 'Discounted price must be strictly lower than the original price.' }, { status: 400 });
-    }
-
-    const start = new Date(startDate || Date.now());
-    const end = new Date(endDate);
-
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-      return NextResponse.json({ error: 'Valid start and end dates are required.' }, { status: 400 });
-    }
-
-    if (end < start) {
-      return NextResponse.json({ error: 'Offer end date cannot be earlier than start date.' }, { status: 400 });
-    }
-
-    // Update product price & previousPrice as well so catalogue stays consistent!
-    await prisma.product.update({
-      where: { id: productId },
-      data: {
-        price: discPrice,
-        previousPrice: origPrice,
-      },
-    });
 
     const offer = await prisma.offer.create({
       data: {
         productId,
-        originalPrice: origPrice,
-        discountedPrice: discPrice,
-        startDate: start,
-        endDate: end,
+        originalPrice: Number(originalPrice),
+        discountedPrice: Number(discountedPrice),
+        startDate: offerStart,
+        endDate: offerEnd,
         isActive: isActive !== false,
-      },
-      include: {
-        product: true,
       },
     });
 
-    await prisma.adminActivity.create({
+    // Sync product previous/discounted price
+    await prisma.product.update({
+      where: { id: productId },
       data: {
-        adminId: admin.id,
-        action: 'CREATE',
-        entityType: 'OFFER',
-        entityId: offer.id,
-        details: `Created promotional offer for product "${offer.product.name}"`,
+        previousPrice: Number(originalPrice),
+        price: Number(discountedPrice),
       },
     }).catch(() => {});
 

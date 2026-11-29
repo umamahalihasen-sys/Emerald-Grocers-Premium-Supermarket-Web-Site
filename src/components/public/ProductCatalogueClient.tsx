@@ -136,12 +136,12 @@ export default function ProductCatalogueClient({
           </div>
 
           {/* Sort dropdown */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 w-full md:w-auto">
             <ArrowUpDown className="w-4 h-4 text-forest shrink-0" />
             <select
               value={selectedSort}
               onChange={(e) => setSelectedSort(e.target.value)}
-              className="px-3.5 py-3 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm font-medium text-darkText focus:outline-none focus:border-forest cursor-pointer"
+              className="w-full md:w-auto px-3.5 py-3 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm font-medium text-darkText focus:outline-none focus:border-forest cursor-pointer"
             >
               <option value="newest">Sort: Newest Products</option>
               <option value="price-asc">Price: Low to High</option>
@@ -168,10 +168,10 @@ export default function ProductCatalogueClient({
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto pb-1 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden">
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 snap-start ${
                 selectedCategory === 'all'
                   ? 'bg-forest text-white shadow'
                   : 'bg-cream-100 text-darkText/80 hover:bg-cream-200'
@@ -183,7 +183,7 @@ export default function ProductCatalogueClient({
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                className={`px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 snap-start transition-all ${
                   selectedCategory === cat.slug
                     ? 'bg-forest text-white shadow'
                     : 'bg-cream-100 text-darkText/80 hover:bg-cream-200'

@@ -10,6 +10,16 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
+
+// Load .env when present so local commands pick the right schema.
+// (On Vercel there is no .env; environment variables are already set.)
+try {
+  const { loadEnvConfig } = require('@next/env');
+  loadEnvConfig(root);
+} catch {
+  // @next/env is not available in some minimal installs - ignore.
+}
+
 const schemaPath = path.join(root, 'prisma', 'schema.prisma');
 const sqliteSchema = path.join(root, 'prisma', 'schema.sqlite.prisma');
 const pgSchema = path.join(root, 'prisma', 'schema.postgresql.prisma');

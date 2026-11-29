@@ -2,6 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { Tag, Sparkles, Image as ImageIcon, Store, Calendar, ArrowRight } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
+import { safeQuery } from '@/lib/db-safe';
+import { mockGalleryImages, mockOffers, mockSettings } from '@/lib/mock-data';
 import ProductCard from '@/components/public/ProductCard';
 import GalleryLightbox from '@/components/public/GalleryLightbox';
 import PurchaseNoticeBanner from '@/components/public/PurchaseNoticeBanner';
@@ -13,24 +15,38 @@ export default async function OffersPage() {
   const now = new Date();
 
   const [activeOffers, galleryImages, settings] = await Promise.all([
-    prisma.offer.findMany({
-      where: {
-        isActive: true,
-        startDate: { lte: now },
-        endDate: { gte: now },
-      },
-      include: {
-        product: {
-          include: { category: true },
+    safeQuery(
+      'offers:list',
+      prisma.offer.findMany({
+        where: {
+          isActive: true,
+          startDate: { lte: now },
+          endDate: { gte: now },
         },
-      },
-      orderBy: { createdAt: 'desc' },
-    }).catch(() => []),
-    prisma.galleryImage.findMany({
-      where: { isActive: true },
-      orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }],
-    }).catch(() => []),
-    prisma.siteSettings.findUnique({ where: { id: 'default' } }).catch(() => null),
+        include: {
+          product: {
+            include: { category: true },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+      }),
+      mockOffers,
+      { useFallbackWhenEmpty: true }
+    ),
+    safeQuery(
+      'offers:gallery',
+      prisma.galleryImage.findMany({
+        where: { isActive: true },
+        orderBy: [{ displayOrder: 'asc' }, { createdAt: 'desc' }],
+      }),
+      mockGalleryImages,
+      { useFallbackWhenEmpty: true }
+    ),
+    safeQuery(
+      'offers:settings',
+      prisma.siteSettings.findUnique({ where: { id: 'default' } }),
+      mockSettings
+    ),
   ]);
 
   const rawWhatsapp = settings?.whatsapp || '+94 77 123 4567';

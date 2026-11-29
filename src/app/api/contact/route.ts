@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { checkRateLimit } from '@/lib/auth';
+import { isDatabaseUnavailable } from '@/lib/db-safe';
+
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
     const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
-    
-    // Rate limit: 5 contact messages per 10 mins
+
+    // Rate limit: 5 contact messages per 10 mins per IP
     const rateLimit = checkRateLimit(`contact:${ip}`, 5, 10 * 60 * 1000);
     if (!rateLimit.success) {
       return NextResponse.json(
@@ -34,22 +37,37 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Message must be at least 5 characters long.' }, { status: 400 });
     }
 
-    const saved = await prisma.contactMessage.create({
-      data: {
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
-        phone: phone?.trim() || null,
-        subject: subject.trim(),
-        message: message.trim(),
-        isRead: false,
-      },
-    });
+    try {
+      const saved = await prisma.contactMessage.create({
+        data: {
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          phone: phone?.trim() || null,
+          subject: subject.trim(),
+          message: message.trim(),
+          isRead: false,
+        },
+      });
 
-    return NextResponse.json({
-      success: true,
-      message: 'Thank you! Your message has been received by our store team.',
-      id: saved.id,
-    });
+      return NextResponse.json({
+        success: true,
+        message: 'Thank you! Your message has been received by our store team.',
+        id: saved.id,
+      });
+    } catch (dbError) {
+      // Demo mode: accept the message so the form works, but don't persist to DB
+      console.warn(
+        '[demo-data] Contact message not persisted (no database).',
+        dbError instanceof Error ? dbError.message : dbError
+      );
+
+      return NextResponse.json({
+        success: true,
+        demo: true,
+        message:
+          'Thank you! Your message was received. (Demo mode: connect a database to store messages permanently.)',
+      });
+    }
   } catch (error) {
     console.error('Contact submission error:', error);
     return NextResponse.json(

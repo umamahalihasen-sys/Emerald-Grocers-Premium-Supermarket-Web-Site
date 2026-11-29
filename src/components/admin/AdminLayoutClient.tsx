@@ -60,6 +60,14 @@ export default function AdminLayoutClient({ admin, children }: AdminLayoutClient
 
   return (
     <div className="min-h-screen bg-cream-50 flex flex-col lg:flex-row text-darkText">
+      {sidebarOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+        />
+      )}
       {/* Mobile Top Bar */}
       <div className="lg:hidden bg-forest text-white px-4 py-3.5 flex items-center justify-between shadow-md sticky top-0 z-40">
         <div className="flex items-center gap-2.5">

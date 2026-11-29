@@ -1,0 +1,563 @@
+{
+  "settings": {
+    "supermarketName": "Emerald Grocers",
+    "tagline": "Premium Quality Everyday",
+    "logoUrl": "",
+    "phone": "+94 11 234 5678",
+    "whatsapp": "+94 77 123 4567",
+    "email": "info@emeraldgrocers.lk",
+    "address": "142 Galle Road, Colombo 03, Sri Lanka",
+    "openingHours": "Mon - Sun: 7:30 AM - 10:00 PM",
+    "mapUrl": "https://maps.google.com/?q=6.9034,79.8530",
+    "facebookUrl": "https://facebook.com/emeraldgrocers",
+    "instagramUrl": "https://instagram.com/emeraldgrocers",
+    "heroTitle": "Fresh, Premium & Handpicked for Your Family",
+    "heroDescription": "Discover the finest farm-fresh produce, artisanal bakery delights, pantry staples, and imported gourmet goods at Colombo's premier neighbourhood supermarket.",
+    "heroImageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1600",
+    "aboutContent": "Emerald Grocers was established with a singular vision: to bring freshness, superior quality, and unparalleled convenience to modern families. We partner with local organic farmers across the hill country and trusted global suppliers to ensure our aisles are filled with only the freshest produce, certified dairy, and everyday essentials. Our friendly in-store staff are committed to making every shopping trip pleasant and memorable.",
+    "noticeText": "Product prices and availability may change. Please visit our supermarket to purchase products. Online ordering is not available."
+  },
+  "categories": [
+    {
+      "name": "Fruits & Vegetables",
+      "slug": "fruits-and-vegetables",
+      "description": "Handpicked farm-fresh organic produce and crisp seasonal fruits.",
+      "imageUrl": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "name": "Dairy Products",
+      "slug": "dairy-products",
+      "description": "Pure farm fresh milk, artisan cheeses, yogurts, and butter.",
+      "imageUrl": "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "name": "Bakery Products",
+      "slug": "bakery-products",
+      "description": "Freshly baked sourdough, baguettes, pastries, and artisanal breads.",
+      "imageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "name": "Groceries",
+      "slug": "groceries",
+      "description": "Pantry staples, premium basmati rice, aromatic spices, and oils.",
+      "imageUrl": "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "name": "Beverages",
+      "slug": "beverages",
+      "description": "Finest Ceylon pure tea, gourmet roasted coffee, juices, and sparkling water.",
+      "imageUrl": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "name": "Snacks",
+      "slug": "snacks",
+      "description": "Roasted cashews, artisanal chocolates, healthy granola, and Ceylon savoury treats.",
+      "imageUrl": "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "name": "Household Items",
+      "slug": "household-items",
+      "description": "Eco-friendly cleaning supplies, laundry care, and kitchen essentials.",
+      "imageUrl": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "name": "Personal Care",
+      "slug": "personal-care",
+      "description": "Ayurvedic wellness, gentle soaps, organic hair care, and oral hygiene.",
+      "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800"
+    }
+  ],
+  "products": [
+    {
+      "name": "Organic Hass Avocados (Pack of 3)",
+      "slug": "organic-hass-avocados",
+      "categorySlug": "fruits-and-vegetables",
+      "price": 1350,
+      "previousPrice": 1550,
+      "description": "Rich, creamy Hass avocados grown organically in the central highlands. Perfect for salads and toast.",
+      "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Crisp Royal Gala Apples (1kg)",
+      "slug": "royal-gala-apples",
+      "categorySlug": "fruits-and-vegetables",
+      "price": 1450,
+      "previousPrice": 1600,
+      "description": "Sweet, crisp imported Royal Gala apples. Rich in antioxidants and vitamins.",
+      "imageUrl": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Hydroponic Sweet Bell Peppers (500g)",
+      "slug": "hydroponic-bell-peppers",
+      "categorySlug": "fruits-and-vegetables",
+      "price": 850,
+      "previousPrice": null,
+      "description": "Vibrant red, yellow, and green bell peppers grown in modern climate-controlled hydroponic greenhouses.",
+      "imageUrl": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Highland Fresh Broccoli (500g)",
+      "slug": "highland-fresh-broccoli",
+      "categorySlug": "fruits-and-vegetables",
+      "price": 920,
+      "previousPrice": null,
+      "description": "Farm-fresh Nuwara Eliya broccoli with compact florets packed with essential nutrients.",
+      "imageUrl": "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Currently Unavailable",
+      "isFeatured": false
+    },
+    {
+      "name": "Nuwara Eliya Strawberries (250g)",
+      "slug": "nuwara-eliya-strawberries",
+      "categorySlug": "fruits-and-vegetables",
+      "price": 1250,
+      "previousPrice": 1450,
+      "description": "Hand-picked highland strawberries with a deep ruby colour and naturally sweet aroma.",
+      "imageUrl": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Tender Baby Spinach Leaves (200g)",
+      "slug": "baby-spinach-leaves",
+      "categorySlug": "fruits-and-vegetables",
+      "price": 480,
+      "previousPrice": null,
+      "description": "Washed and ready-to-eat baby spinach, ideal for salads, smoothies, and quick sautés.",
+      "imageUrl": "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+
+    {
+      "name": "Artisan Aged White Cheddar (250g)",
+      "slug": "artisan-aged-white-cheddar",
+      "categorySlug": "dairy-products",
+      "price": 2450,
+      "previousPrice": 2800,
+      "description": "Handcrafted mature white cheddar aged for 12 months with a sharp, savoury crumble.",
+      "imageUrl": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Farmhouse Fresh Full Cream Milk (1L)",
+      "slug": "farmhouse-fresh-full-cream-milk",
+      "categorySlug": "dairy-products",
+      "price": 520,
+      "previousPrice": null,
+      "description": "100% pure pasteurised whole cow milk directly from certified dairy farms.",
+      "imageUrl": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Greek Style Honey Yogurt (400g)",
+      "slug": "greek-style-honey-yogurt",
+      "categorySlug": "dairy-products",
+      "price": 880,
+      "previousPrice": 950,
+      "description": "Thick, creamy strained Greek yogurt infused with pure wild floral honey.",
+      "imageUrl": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "New Zealand Salted Butter Block (227g)",
+      "slug": "new-zealand-salted-butter",
+      "categorySlug": "dairy-products",
+      "price": 1150,
+      "previousPrice": 1300,
+      "description": "Rich, creamy butter churned from grass-fed New Zealand milk with a touch of sea salt.",
+      "imageUrl": "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Free Range Brown Eggs (Pack of 10)",
+      "slug": "free-range-brown-eggs-10",
+      "categorySlug": "dairy-products",
+      "price": 780,
+      "previousPrice": null,
+      "description": "Large free-range brown eggs from pasture-raised hens, collected fresh each morning.",
+      "imageUrl": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+
+    {
+      "name": "Rustic Sourdough Boule (750g)",
+      "slug": "rustic-sourdough-boule",
+      "categorySlug": "bakery-products",
+      "price": 950,
+      "previousPrice": 1100,
+      "description": "Traditional slow-fermented crusty sourdough with a tender, open crumb and gentle tang.",
+      "imageUrl": "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Butter Brioche Buns (Pack of 4)",
+      "slug": "butter-brioche-buns",
+      "categorySlug": "bakery-products",
+      "price": 680,
+      "previousPrice": null,
+      "description": "Golden, pillowy French brioche burger buns baked fresh daily with pure dairy butter.",
+      "imageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Almond Croissants (Pack of 4)",
+      "slug": "almond-croissants-pack-4",
+      "categorySlug": "bakery-products",
+      "price": 1250,
+      "previousPrice": 1400,
+      "description": "Flaky all-butter croissants filled with almond frangipane and finished with toasted flakes.",
+      "imageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Multigrain Seed Loaf (600g)",
+      "slug": "multigrain-seed-loaf",
+      "categorySlug": "bakery-products",
+      "price": 890,
+      "previousPrice": null,
+      "description": "Hearty sliced loaf baked with seven grains, sunflower seeds, and a hint of honey.",
+      "imageUrl": "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+
+    {
+      "name": "Extra Virgin Cold Pressed Olive Oil (750ml)",
+      "slug": "extra-virgin-olive-oil",
+      "categorySlug": "groceries",
+      "price": 4600,
+      "previousPrice": 5200,
+      "description": "Single-estate cold extracted Mediterranean olive oil with subtle notes of green apple and almond.",
+      "imageUrl": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Aged Long Grain Basmati Rice (5kg)",
+      "slug": "aged-basmati-rice-5kg",
+      "categorySlug": "groceries",
+      "price": 3850,
+      "previousPrice": 4200,
+      "description": "Aged for two years to ensure non-sticky, fragrant, extra-long fluffy grains for biryani and pilaf.",
+      "imageUrl": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Pure Ceylon Cinnamon Quills (100g)",
+      "slug": "pure-ceylon-cinnamon-quills",
+      "categorySlug": "groceries",
+      "price": 750,
+      "previousPrice": null,
+      "description": "Alba grade true Ceylon cinnamon with delicate sweet aroma and thin delicate quills.",
+      "imageUrl": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Organic Red Lentils (1kg)",
+      "slug": "organic-red-lentils-1kg",
+      "categorySlug": "groceries",
+      "price": 680,
+      "previousPrice": 780,
+      "description": "Protein-rich organic red lentils that cook quickly into creamy dhal and hearty soups.",
+      "imageUrl": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Himalayan Pink Salt (500g)",
+      "slug": "himalayan-pink-salt-500g",
+      "categorySlug": "groceries",
+      "price": 420,
+      "previousPrice": null,
+      "description": "Coarse hand-mined pink rock salt with naturally occurring trace minerals.",
+      "imageUrl": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+
+    {
+      "name": "Single Origin Ceylon Black Tea (250g Leaf)",
+      "slug": "single-origin-ceylon-black-tea",
+      "categorySlug": "beverages",
+      "price": 1850,
+      "previousPrice": 2100,
+      "description": "High-grown Nuwara Eliya BOPF leaf tea delivering a golden liquor and refined brisk flavour.",
+      "imageUrl": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Artisan Espresso Roast Arabica Beans (500g)",
+      "slug": "artisan-espresso-arabica-beans",
+      "categorySlug": "beverages",
+      "price": 3600,
+      "previousPrice": 3950,
+      "description": "Medium-dark roast whole beans featuring notes of dark cocoa, roasted hazelnut, and caramel.",
+      "imageUrl": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Cold Pressed Orange Juice (1L)",
+      "slug": "cold-pressed-orange-juice-1l",
+      "categorySlug": "beverages",
+      "price": 980,
+      "previousPrice": null,
+      "description": "100% freshly squeezed oranges with no added sugar, preservatives, or concentrate.",
+      "imageUrl": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Sparkling Mineral Water (Pack of 6)",
+      "slug": "sparkling-mineral-water-6pack",
+      "categorySlug": "beverages",
+      "price": 1450,
+      "previousPrice": 1600,
+      "description": "Naturally carbonated mineral water in 500ml glass bottles, perfect for the dining table.",
+      "imageUrl": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+
+    {
+      "name": "Roasted Jumbo Ceylon Cashews (200g)",
+      "slug": "roasted-jumbo-ceylon-cashews",
+      "categorySlug": "snacks",
+      "price": 1950,
+      "previousPrice": 2200,
+      "description": "Hand-sorted premium whole cashews lightly toasted with pink Himalayan rock salt.",
+      "imageUrl": "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+    {
+      "name": "Belgian 72% Dark Chocolate Bar (100g)",
+      "slug": "belgian-72-percent-dark-chocolate",
+      "categorySlug": "snacks",
+      "price": 1250,
+      "previousPrice": null,
+      "description": "Rich bittersweet Belgian chocolate made from sustainably sourced cocoa beans.",
+      "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Sea Salt Kettle Chips (150g)",
+      "slug": "sea-salt-kettle-chips-150g",
+      "categorySlug": "snacks",
+      "price": 620,
+      "previousPrice": null,
+      "description": "Small-batch kettle-cooked potato chips with a satisfying crunch and flaky sea salt.",
+      "imageUrl": "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Mixed Nut Energy Bars (Pack of 6)",
+      "slug": "mixed-nut-energy-bars-6pack",
+      "categorySlug": "snacks",
+      "price": 1350,
+      "previousPrice": 1500,
+      "description": "Chewy no-bake bars packed with almonds, cashews, dates, and a drizzle of dark chocolate.",
+      "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": true
+    },
+
+    {
+      "name": "Botanical Multi-Surface Cleaner (750ml)",
+      "slug": "botanical-multi-surface-cleaner",
+      "categorySlug": "household-items",
+      "price": 950,
+      "previousPrice": 1100,
+      "description": "Plant-derived non-toxic cleaning spray scented with eucalyptus and tea tree essential oils.",
+      "imageUrl": "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Eco Laundry Detergent (2L)",
+      "slug": "eco-laundry-detergent-2l",
+      "categorySlug": "household-items",
+      "price": 1850,
+      "previousPrice": 2100,
+      "description": "Concentrated biodegradable liquid detergent that is gentle on fabrics and septic-safe.",
+      "imageUrl": "https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Bamboo Kitchen Roll (Pack of 6)",
+      "slug": "bamboo-kitchen-roll-6pack",
+      "categorySlug": "household-items",
+      "price": 1450,
+      "previousPrice": null,
+      "description": "Extra-absorbent unbleached bamboo kitchen towels, strong when wet and fully compostable.",
+      "imageUrl": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Dishwasher Tablets (Pack of 30)",
+      "slug": "dishwasher-tablets-30",
+      "categorySlug": "household-items",
+      "price": 2350,
+      "previousPrice": 2600,
+      "description": "All-in-one tablets with built-in rinse aid and salt action for a streak-free shine.",
+      "imageUrl": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Currently Unavailable",
+      "isFeatured": false
+    },
+
+    {
+      "name": "Virgin Coconut Hydrating Body Wash (400ml)",
+      "slug": "virgin-coconut-body-wash",
+      "categorySlug": "personal-care",
+      "price": 1650,
+      "previousPrice": 1850,
+      "description": "Nourishing botanical body wash enriched with cold-pressed virgin coconut oil and aloe vera.",
+      "imageUrl": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Ayurvedic Herbal Shampoo (300ml)",
+      "slug": "ayurvedic-herbal-shampoo",
+      "categorySlug": "personal-care",
+      "price": 1450,
+      "previousPrice": 1650,
+      "description": "Sulphate-free shampoo with shikakai, amla, and neem to strengthen hair naturally.",
+      "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Natural Mint Toothpaste (100g)",
+      "slug": "natural-mint-toothpaste-100g",
+      "categorySlug": "personal-care",
+      "price": 780,
+      "previousPrice": null,
+      "description": "Fluoride-free toothpaste with peppermint oil and calcium carbonate for gentle daily cleaning.",
+      "imageUrl": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    },
+    {
+      "name": "Aloe Vera Gentle Soap (Pack of 3)",
+      "slug": "aloe-vera-gentle-soap-3pack",
+      "categorySlug": "personal-care",
+      "price": 950,
+      "previousPrice": 1100,
+      "description": "Moisturising triple-milled soap bars with aloe vera and oat extract for sensitive skin.",
+      "imageUrl": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=800",
+      "availabilityStatus": "Available",
+      "isFeatured": false
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Our Clean, Organised Fresh Produce Aisle",
+      "description": "Chilled display cases maintained at optimal humidity for peak vegetable and fruit freshness.",
+      "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 1
+    },
+    {
+      "title": "Artisan Bakery Display Counter",
+      "description": "Fresh baguettes, sourdoughs, and butter pastries baked every morning at 6:00 AM.",
+      "imageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 2
+    },
+    {
+      "title": "Dairy & International Cheeses",
+      "description": "Extensive walk-in dairy coolers with local and imported artisanal cheeses and butters.",
+      "imageUrl": "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 3
+    },
+    {
+      "title": "Warm & Friendly In-Store Shopping Experience",
+      "description": "Wide, well-lit aisles and courteous staff ready to assist with your grocery shopping.",
+      "imageUrl": "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 4
+    },
+    {
+      "title": "Gourmet Ceylon Teas & Spices",
+      "description": "Curated collection of the finest single-estate Ceylon teas and organic spices.",
+      "imageUrl": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 5
+    },
+    {
+      "title": "Fast & Pleasant Checkout Service",
+      "description": "Multiple cashier counters ensuring a speedy and stress-free conclusion to your visit.",
+      "imageUrl": "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 6
+    },
+    {
+      "title": "Freshly Stocked Beverage Coolers",
+      "description": "Chilled juices, sparkling water, and dairy drinks restocked throughout the day.",
+      "imageUrl": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 7
+    },
+    {
+      "title": "Everyday Household Essentials",
+      "description": "Eco-friendly cleaning, laundry, and kitchen supplies for a greener home.",
+      "imageUrl": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&q=80&w=1200",
+      "displayOrder": 8
+    }
+  ],
+  "messages": [
+    {
+      "name": "Kamal Perera",
+      "email": "kamal.p@gmail.com",
+      "phone": "+94 77 987 6543",
+      "subject": "Organic Produce Availability",
+      "message": "Hello, do you restock organic avocados and Nuwara Eliya strawberries on weekends? Looking forward to visiting tomorrow.",
+      "isRead": false,
+      "daysAgo": 1
+    },
+    {
+      "name": "Nadeesha Fernando",
+      "email": "nadeesha.f@yahoo.com",
+      "phone": "+94 71 234 5678",
+      "subject": "Bulk Order for Office Pantry",
+      "message": "We would like to purchase tea, coffee, and biscuits in bulk for our office pantry. Do you offer corporate pricing?",
+      "isRead": false,
+      "daysAgo": 2
+    },
+    {
+      "name": "Ruwan Jayasinghe",
+      "email": "ruwan.j@gmail.com",
+      "phone": "+94 76 555 1234",
+      "subject": "Thank You for Great Service",
+      "message": "The staff at the bakery counter were extremely helpful last Sunday. Please pass on my appreciation to the team.",
+      "isRead": true,
+      "daysAgo": 5
+    },
+    {
+      "name": "Ishara Silva",
+      "email": "ishara.silva@outlook.com",
+      "phone": "+94 70 111 2233",
+      "subject": "Gluten-Free Bread Options",
+      "message": "Do you carry any gluten-free bread or flour? My daughter has coeliac disease and we are new to the area.",
+      "isRead": false,
+      "daysAgo": 7
+    }
+  ]
+}
