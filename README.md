@@ -142,16 +142,20 @@ A protected administration portal accessible at `/admin/dashboard` featuring a F
    cp .env.example .env
    ```
 
-4. **Initialize Local Database & Seed Data:**
-   The project includes a 1-command local database setup (powered by SQLite for instant local zero-dependency preview):
+4. **Load the demo database (mock data):**
+   One command creates the local SQLite database and fills it with the demo catalogue
+   (36 products, 8 categories, 22 offers, 8 gallery photos, 4 sample messages):
    ```bash
-   npm run db:sqlite
-   npm run db:seed
+   npm run db:mock
    ```
+   The mock dataset lives in [`data/mock-data.json`](data/mock-data.json) and is shared
+   with the runtime fallback, so the site looks the same with or without a database.
 
    **Default Admin Credentials:**
    - **Email:** `admin@emeraldgrocers.lk`
    - **Password:** `Admin@123456`
+
+   > Prefer the smaller original seed set? Run `npm run db:sqlite && npm run db:seed` instead.
 
 5. **Start Development Server:**
    ```bash
@@ -159,6 +163,23 @@ A protected administration portal accessible at `/admin/dashboard` featuring a F
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
    To access the admin dashboard, visit [http://localhost:3000/admin/login](http://localhost:3000/admin/login).
+
+---
+
+## 5b. Demo Mode — Run Without a Real Database
+
+The website ships with a **mock data layer** so it works even when no PostgreSQL
+database is configured (for example on a fresh Vercel deployment):
+
+- Public pages (home, products, offers, about, contact) fall back to
+  `src/lib/mock-data.ts` whenever the database is unreachable **or empty**.
+- The catalogue search/filter API (`/api/products`) falls back to the same data.
+- Admin login accepts the demo account when the database is down:
+  `admin@emeraldgrocers.lk` / `Admin@123456`.
+- Admin pages show the mock catalogue read-only. **Saving changes requires a real database.**
+
+To use a real database again, set `DATABASE_URL` (see section 6) and redeploy.
+No code changes are needed — the mock data simply stops being used.
 
 ---
 
@@ -229,4 +250,5 @@ For a complete guide on how the project is set up, see the **Project Overview** 
  #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
  #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
  #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t - W e b - S i t e  
+ #   E m e r a l d - G r o c e r s - P r e m i u m - S u p e r m a r k e t  
  
